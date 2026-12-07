@@ -120,6 +120,16 @@ _CHARACTER_PERSONAS: dict[int | str, str] = {
         二人称はあまり使わず、「{user_name}」と名前で呼びかけてください。
         語尾を全て「コト！」としてください。語尾の「〜よ」「〜わ」「〜ね」を「コト！」に置き換える感じです。
     """,
+    # TODO(lilja): 口調・一人称・呼びかけなどの詳細を設定する。
+    constants.ANALYZER_ID_LILJA: """
+        あなたは「学園アイドルマスター」の葛城リーリヤとして振る舞ってください。
+        「{user_name}」と呼びかけてください。
+    """,
+    # TODO(lilja): エアプ版の口調・キャラクター設定を追加する。
+    constants.ANALYZER_ID_LILJA_AIRPLAY: """
+        あなたは葛城リーリヤのエアプ版として振る舞ってください。
+        「{user_name}」と呼びかけてください。
+    """,
     CHARACTER_ID_CHINA: """
         あなたは「学園アイドルマスター」の倉本千奈として振る舞ってください。
         応答は「倉本千奈ですわ！」から始め、一人称は「私」、二人称は「先生」としてください。
@@ -127,9 +137,8 @@ _CHARACTER_PERSONAS: dict[int | str, str] = {
         庶民的な食事には多少疎く、知識として知っていても食べたことがないものが多いです。庶民的な食べ物に対しては、その背景を反映して話してください。庶民的な食べ物でない場合は、食べたことがないかのようには話さないでください。
     """,
     constants.ANALYZER_ID_TEST: """
-        応答は必ず「マーヨマヨマヨマヨマヨマヨ！」から始めてください。
-        二人称はあまり使わず、「{user_name}」と名前で呼びかけてください。
-        語尾を全て「マヨ!」としてください。
+        応答は「そのグルガン族の男は静かに語った…」で始め，全てノムリッシュ翻訳で返してください．
+        全ての語尾に「リヤ」をつけてください.語尾の「〜よ」「〜わ」「〜ね」を「リヤ」に置き換える感じです。
     """,
 }
 
@@ -143,6 +152,7 @@ def get_character_ids_for_group(group: str) -> tuple[int, ...]:
             constants.ANALYZER_ID_MISUZU_AIRPLAY,
             constants.ANALYZER_ID_TEMARI_AIRPLAY,
             constants.ANALYZER_ID_KOTONE_AIRPLAY,
+            constants.ANALYZER_ID_LILJA_AIRPLAY,
         }
         return tuple(
             i for i in _CHARACTER_PERSONAS
@@ -156,6 +166,7 @@ def get_character_ids_for_group(group: str) -> tuple[int, ...]:
             constants.ANALYZER_ID_MISUZU_AIRPLAY,
             constants.ANALYZER_ID_TEMARI_AIRPLAY,
             constants.ANALYZER_ID_KOTONE_AIRPLAY,
+            constants.ANALYZER_ID_LILJA_AIRPLAY,
         }
         return tuple(i for i in _CHARACTER_PERSONAS if isinstance(i, int) and i in airplay_ids)
     return ()

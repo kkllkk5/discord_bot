@@ -318,6 +318,7 @@ def test_build_analyzer_options_preserves_layout(monkeypatch):
         ('HIRO', '広', 1525055654686097569),
         ('RINAMI', '莉波', 1525055724181524610),
         ('MISUZU', '美鈴', 1525336748283006996),
+        ('LILJA', 'リーリヤ', None),
     ]
     for debug_mode in ('0', '1'):
         monkeypatch.setenv('DEBUG_MODE', debug_mode)
@@ -340,7 +341,7 @@ def test_build_analyzer_options_preserves_layout(monkeypatch):
                     label + ('(エアプ)' if airplay else ''),
                     row_offset + (0 if index < 4 else 1),
                     getattr(ma_constants, f'ANALYZER_ID_{name}{suffix}'),
-                    f'emoji:{emoji_id}', actual_module.discord.ButtonStyle.primary,
+                    f'emoji:{emoji_id}' if emoji_id is not None else None, actual_module.discord.ButtonStyle.primary,
                 ))
         expected.append(('キャンセル', 4, ma_constants.ANALYZER_ID_CANCELLED, None, actual_module.discord.ButtonStyle.secondary))
         if debug_mode == '1':

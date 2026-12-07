@@ -144,6 +144,20 @@ def make_kotone_airplay_prompt(user_name: str, message: str) -> str:
     return _compose_meal_prompt(constants.ANALYZER_ID_KOTONE_AIRPLAY, user_name, kotone_prompt, message)
 
 
+# リーリヤ用
+def make_lilja_prompt(user_name: str, message: str) -> str:
+    # TODO(lilja): 食事解析固有の追加指示を設定する。
+    lilja_prompt = ""
+    return _compose_meal_prompt(constants.ANALYZER_ID_LILJA, user_name, lilja_prompt, message)
+
+
+# リーリヤ(エアプ)用
+def make_lilja_airplay_prompt(user_name: str, message: str) -> str:
+    # TODO(lilja): エアプ版の食事解析固有の追加指示を設定する。
+    lilja_prompt = ""
+    return _compose_meal_prompt(constants.ANALYZER_ID_LILJA_AIRPLAY, user_name, lilja_prompt, message)
+
+
 def make_test_prompt(user_name: str, message: str) -> str:
     test_prompt = f"""
         以下の条件を厳守して応答してください.：
