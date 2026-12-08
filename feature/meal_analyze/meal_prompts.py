@@ -196,10 +196,9 @@ def make_kotone_airplay_prompt(user_name: str, message: str) -> str:
     return characters.make_kotone_airplay_prompt(user_name, message)
 
 
-# TODO(lilja): カスタム絵文字を使う場合は各ボタンのemoji_idに設定する。
 @register_prompt(
     constants.ANALYZER_ID_LILJA, "idol",
-    button=AnalyzerButton("リーリヤ", emoji_id=None),
+    button=AnalyzerButton("リーリヤ", emoji_id=1579660944634548315),
 )
 def make_lilja_prompt(user_name: str, message: str) -> str:
     return characters.make_lilja_prompt(user_name, message)
@@ -207,7 +206,7 @@ def make_lilja_prompt(user_name: str, message: str) -> str:
 
 @register_prompt(
     constants.ANALYZER_ID_LILJA_AIRPLAY, "airplay",
-    button=AnalyzerButton("リーリヤ(エアプ)", emoji_id=None),
+    button=AnalyzerButton("リーリヤ(エアプ)", emoji_id=1579660944634548315),
 )
 def make_lilja_airplay_prompt(user_name: str, message: str) -> str:
     return characters.make_lilja_airplay_prompt(user_name, message)
