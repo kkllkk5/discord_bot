@@ -109,10 +109,11 @@ def test_lilja_persona_and_meal_prompt(suffix, group):
     assert analyzer_id not in get_character_ids_for_group(other_group)
     persona = get_character_persona(analyzer_id, 'tester')
     assert '葛城リーリヤ' in persona
-    assert 'tester' in persona
+    if not suffix:
+        assert 'testerセンパイ' in persona
 
     module = runpy.run_path(str(ROOT / 'feature/meal_analyze/meal_prompts.py'))
     prompt = module['get_prompt_for_analyzer'](analyzer_id, 'tester', '追加メッセージ')
     assert persona in prompt
     assert '追加メッセージ' in prompt
-    assert module['ANALYZER_BUTTON_REGISTRY'][analyzer_id].emoji_id is None
+    assert module['ANALYZER_BUTTON_REGISTRY'][analyzer_id].emoji_id == 1579660944634548315

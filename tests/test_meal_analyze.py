@@ -318,7 +318,7 @@ def test_build_analyzer_options_preserves_layout(monkeypatch):
         ('HIRO', '広', 1525055654686097569),
         ('RINAMI', '莉波', 1525055724181524610),
         ('MISUZU', '美鈴', 1525336748283006996),
-        ('LILJA', 'リーリヤ', None),
+        ('LILJA', 'リーリヤ', 1579660944634548315),
     ]
     for debug_mode in ('0', '1'):
         monkeypatch.setenv('DEBUG_MODE', debug_mode)
