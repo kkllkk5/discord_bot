@@ -196,6 +196,22 @@ def make_kotone_airplay_prompt(user_name: str, message: str) -> str:
     return characters.make_kotone_airplay_prompt(user_name, message)
 
 
+@register_prompt(
+    constants.ANALYZER_ID_LILJA, "idol",
+    button=AnalyzerButton("リーリヤ", emoji_id=1579660944634548315),
+)
+def make_lilja_prompt(user_name: str, message: str) -> str:
+    return characters.make_lilja_prompt(user_name, message)
+
+
+@register_prompt(
+    constants.ANALYZER_ID_LILJA_AIRPLAY, "airplay",
+    button=AnalyzerButton("リーリヤ(エアプ)", emoji_id=1579660944634548315),
+)
+def make_lilja_airplay_prompt(user_name: str, message: str) -> str:
+    return characters.make_lilja_airplay_prompt(user_name, message)
+
+
 if os.getenv("DEBUG_MODE") == "1":
     @register_prompt(
         constants.ANALYZER_ID_TEST, "idol",
@@ -221,6 +237,6 @@ __all__ = [
     "make_rinami_airplay_prompt", "make_misuzu_prompt",
     "make_misuzu_airplay_prompt", "make_china_prompt", "make_temari_prompt",
     "make_temari_airplay_prompt", "make_kotone_prompt",
-    "make_kotone_airplay_prompt",
+    "make_kotone_airplay_prompt", "make_lilja_prompt", "make_lilja_airplay_prompt",
     # make_test_prompt は DEBUG_MODE=1 のときだけ定義・登録するため公開一覧には含めない。
 ]

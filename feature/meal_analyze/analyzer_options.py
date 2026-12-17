@@ -21,6 +21,7 @@ ANALYZER_BUTTON_LAYOUT: dict[int, tuple[int, ...]] = {
     1: (
         constants.ANALYZER_ID_RINAMI,
         constants.ANALYZER_ID_MISUZU,
+        constants.ANALYZER_ID_LILJA,
     ),
     2: (
         constants.ANALYZER_ID_ALL_AIRPLAY,
@@ -32,6 +33,7 @@ ANALYZER_BUTTON_LAYOUT: dict[int, tuple[int, ...]] = {
     3: (
         constants.ANALYZER_ID_RINAMI_AIRPLAY,
         constants.ANALYZER_ID_MISUZU_AIRPLAY,
+        constants.ANALYZER_ID_LILJA_AIRPLAY,
     ),
     4: (
         constants.ANALYZER_ID_CANCELLED,

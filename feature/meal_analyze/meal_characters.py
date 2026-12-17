@@ -24,10 +24,10 @@ def make_saki_prompt(user_name: str, message: str) -> str:
 def _compose_meal_prompt(
     character_id: int | str,
     user_name: str,
-    meal_instructions: str,
-    message: str,
+    meal_instructions: str = "",
+    message: str = "",
 ) -> str:
-    """共有キャラクター設定に、食事解析固有の指示を重ねる。"""
+    """共有設定と食事解析の共通指示を組み立て、追加指示があれば重ねる。"""
     return compose_prompt(
         get_character_persona(character_id, user_name),
         make_prompt_common_strict(),
@@ -142,6 +142,18 @@ def make_kotone_airplay_prompt(user_name: str, message: str) -> str:
         ・**推定価格**:
         """
     return _compose_meal_prompt(constants.ANALYZER_ID_KOTONE_AIRPLAY, user_name, kotone_prompt, message)
+
+
+# リーリヤ用
+def make_lilja_prompt(user_name: str, message: str) -> str:
+    """食事解析固有の追加指示は設けず、共有キャラクター設定と共通指示を使う。"""
+    return _compose_meal_prompt(constants.ANALYZER_ID_LILJA, user_name, message=message)
+
+
+# リーリヤ(エアプ)用
+def make_lilja_airplay_prompt(user_name: str, message: str) -> str:
+    """食事解析固有の追加指示は設けず、共有キャラクター設定と共通指示を使う。"""
+    return _compose_meal_prompt(constants.ANALYZER_ID_LILJA_AIRPLAY, user_name, message=message)
 
 
 def make_test_prompt(user_name: str, message: str) -> str:

@@ -157,7 +157,9 @@ def test_chat_prompt_resolves_random_analyzer_ids(monkeypatch):
     )
 
     assert seen == [(11, 12)]
-    assert result == 'persona:12:alice\n\ntask'
+    assert result.startswith('persona:12:alice\n\ntask\n\n')
+    assert '<user_name>alice</user_name>' in result
+    assert '他のキャラクター設定や自然な会話の指示より、この表記ルールを優先' in result
 
 
 def test_split_message_respects_discord_limit_and_prefers_newlines():
