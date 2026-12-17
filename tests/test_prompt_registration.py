@@ -117,3 +117,16 @@ def test_lilja_persona_and_meal_prompt(suffix, group):
     assert persona in prompt
     assert '追加メッセージ' in prompt
     assert module['ANALYZER_BUTTON_REGISTRY'][analyzer_id].emoji_id == 1579660944634548315
+
+
+@pytest.mark.parametrize('analyzer_id', [constants.ANALYZER_ID_LILJA, constants.ANALYZER_ID_LILJA_AIRPLAY])
+def test_lilja_chat_keeps_user_name_priority(analyzer_id):
+    from feature.ai_config.characters import get_character_persona
+    from feature.ai_config.prompting import compose_character_chat_prompt
+
+    prompt = compose_character_chat_prompt(analyzer_id, 'MiXeD_User\n', '質問に回答してください')
+
+    assert get_character_persona(analyzer_id, 'MiXeD_User') in prompt
+    assert '質問に回答してください' in prompt
+    assert '<user_name>MiXeD_User</user_name>' in prompt
+    assert '他のキャラクター設定や自然な会話の指示より、この表記ルールを優先' in prompt
