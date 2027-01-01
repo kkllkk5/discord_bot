@@ -78,8 +78,8 @@ async def on_message(message):
     if (os.getenv("DEBUG_MODE") == "1") and not (message.channel.id == cfg.DEBUG_CHANNNEL_ID or message.channel.id == cfg.SRAN_RESULT_CHANNNEL_ID):
         return
 
-    # Botへのメンションを、botへのチャットとして扱う。
-    if client.user in message.mentions:
+    # 返信時の自動メンションを除き、本文でBotをメンションした場合だけ反応する。
+    if client.user.id in message.raw_mentions and client.user in message.mentions:
         await handle_chat_mention(message, client.get_emoji)
         return
         
